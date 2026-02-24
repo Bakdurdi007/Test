@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Instructor Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="instructor-info">
+        <h3 id="instructorName">Yuklanmoqda...</h3>
+        <div class="status-indicator">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">Holat aniqlanmoqda</span>
+        </div>
+    </div>
+    <div class="nav-actions">
+        <button class="btn btn-dark-mode" onclick="toggleDarkMode()">🌙</button>
+        <button class="btn btn-refresh" onclick="window.location.reload()">Yangilash</button>
+        <button class="btn btn-logout" onclick="logout()">Chiqish</button>
+    </div>
+</nav>
+
+<main>
+    <section id="scannerSection" class="tab-content active">
+        <div class="scanner-wrapper">
+            <div class="scanner-frame">
+                <div id="reader"></div>
+            </div>
+            <p class="scanner-hint">QR Kodni ramka ichiga keltiring</p>
+        </div>
+
+        <div id="messageBox" class="message-box hidden"></div>
+
+        <div id="ticketDetails" class="ticket-card hidden">
+            <h4>Mijoz ma'lumotlari</h4>
+            <p><strong>Chek ID:</strong> <span id="t_id"></span></p>
+            <p><strong>Ism:</strong> <span id="t_name"></span></p>
+            <p><strong>Markaz:</strong> <span id="t_center"></span></p>
+            <p><strong>Kurs turi:</strong> <span id="t_category"></span></p>
+            <p><strong>Guruh:</strong> <span id="t_group"></span></p>
+            <p><strong>Summa:</strong> <span id="t_amount"></span> so'm</p>
+            <p><strong>Vaqt:</strong> <span id="t_minute"></span> daqiqa</p>
+            <p><strong>Sana:</strong> <span id="t_date"></span></p>
+            <button id="startLessonBtn" class="btn-start" onclick="startLesson()">Mashg'ulotni boshlash</button>
+        </div>
+    </section>
+
+    <section id="reportsSection" class="tab-content">
+        <h2 class="section-title">Umumiy Hisobotlar</h2>
+        <div class="report-cards">
+            <div class="card">
+                <h4>Kunlik</h4>
+                <p id="r_d_min" class="val-min">0 min</p>
+                <p id="r_d_money" class="val-money">0 so'm</p>
+            </div>
+            <div class="card">
+                <h4>Haftalik</h4>
+                <p id="r_w_min" class="val-min">0 min</p>
+                <p id="r_w_money" class="val-money">0 so'm</p>
+            </div>
+            <div class="card">
+                <h4>Oylik</h4>
+                <p id="r_m_min" class="val-min">0 min</p>
+                <p id="r_m_money" class="val-money">0 so'm</p>
+            </div>
+            <div class="card">
+                <h4>Yillik</h4>
+                <p id="r_a_min" class="val-min">0 min</p>
+                <p id="r_a_money" class="val-money">0 so'm</p>
+            </div>
+            <div class="card full-width">
+                <h4>💰 Keshbek (1%)</h4>
+                <p id="r_cashback" class="val-money">0 so'm</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="clientsSection" class="tab-content">
+        <h2 class="section-title">Mijozlar Ro'yxati</h2>
+        <div class="table-container">
+            <table id="clientsTable">
+                <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Ism</th>
+                    <th>Sana</th>
+                    <th>Vaqt (min)</th>
+                </tr>
+                </thead>
+                <tbody id="clientsTbody">
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="footer-nav">
+    <button class="footer-btn active" onclick="switchTab('scannerSection', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round" class="icon">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <path d="M7 7h.01"></path>
+            <path d="M17 7h.01"></path>
+            <path d="M7 17h.01"></path>
+            <path d="M17 17h.01"></path>
+        </svg>
+        Skaner
+    </button>
+    <button class="footer-btn" onclick="switchTab('reportsSection', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round" class="icon">
+            <line x1="12" y1="20" x2="12" y2="10"></line>
+            <line x1="18" y1="20" x2="18" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="16"></line>
+        </svg>
+        Hisobot
+    </button>
+    <button class="footer-btn" onclick="switchTab('clientsSection', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round" class="icon">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        Mijozlar
+    </button>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

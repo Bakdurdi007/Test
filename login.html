@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tizimga kirish</title>
+    <link rel="stylesheet" href="login-style.css"> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Xush kelibsiz!</h2>
+        <p class="subtitle">Instruktor paneliga kirish</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="phone">Telefon raqam (Login)</label>
+                <input type="tel" id="phone" placeholder="+998901234567" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Parol</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div id="errorMsg" class="error-msg hidden"></div>
+
+            <button type="submit" id="loginBtn" class="btn-login">Kirish</button>
+        </form>
+    </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

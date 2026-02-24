@@ -1,0 +1,319 @@
+/* Asosiy Sozlamalar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+    color: #1f2937;
+    padding-top: 70px; /* Navbar qoplamasligi uchun joy */
+    padding-bottom: 70px; /* Footer uchun joy */
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    z-index: 1000;
+}
+
+.instructor-info h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: #gray;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.dot.online {
+    background-color: #10b981; /* Yashil nuqta */
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-refresh {
+    background-color: #10b981; /* Yashil */
+}
+
+.btn-logout {
+    background-color: #ef4444; /* Qizil */
+}
+
+/* Main / Tabs */
+main {
+    padding: 15px;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Scanner Bo'limi */
+#reader-container {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+    margin-bottom: 20px;
+}
+
+.message-box {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.message-box.error { background-color: #fee2e2; color: #b91c1c; }
+.message-box.success { background-color: #d1fae5; color: #047857; }
+
+/* Ticket Card */
+.ticket-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.ticket-card h4 {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 5px;
+    color: #4b5563;
+}
+
+.ticket-card p {
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-start {
+    width: 100%;
+    padding: 12px;
+    background-color: #6366f1; /* Talab qilingan rang */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+/* Tables / Cards */
+.section-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #374151;
+}
+
+.report-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.card h4 {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #10b981;
+}
+
+.table-container {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    background-color: #f9fafb;
+    font-weight: bold;
+    color: #4b5563;
+}
+
+/* Footer (Bottom Navigation) */
+.footer-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    z-index: 1000;
+}
+
+.footer-btn {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    cursor: pointer;
+    width: 33%;
+}
+
+.footer-btn.active {
+    color: #6366f1;
+}
+
+.footer-btn .icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+:root {
+    --bg-color: #f3f4f6;
+    --nav-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+}
+
+body.dark-mode {
+    --bg-color: #334155; /* Siz so'ragan rang */
+    --nav-bg: #1e293b;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #475569;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar, .footer-nav {
+    background-color: var(--nav-bg);
+    border-color: var(--border-color);
+}
+
+.ticket-card, .card, .table-container, th {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-dark-mode {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+/* Skaner Dizayni */
+.scanner-wrapper {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.scanner-frame {
+    border: 4px dashed #6366f1;
+    border-radius: 12px;
+    padding: 5px;
+    overflow: hidden;
+}
+
+/* Html5-Qrcode standart borderlarini yashirish */
+#reader { border: none !important; width: 100%; }
+#reader img { display: none; } /* Standart logoni yashirish */
+#reader button { padding: 10px; background: #6366f1; color: white; border:none; border-radius:8px; margin-top:10px; }
+
+.scanner-hint {
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* Hisobot Kartochkalari */
+.val-min { font-size: 16px; font-weight: bold; color: #6366f1; }
+.val-money { font-size: 14px; color: #10b981; margin-top: 5px; }
+.full-width { grid-column: span 2; }
