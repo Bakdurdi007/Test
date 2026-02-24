@@ -33,7 +33,7 @@ function checkAuth() {
 
     if (!savedId) {
         // Agar ID topilmasa, login sahifasiga qaytaradi
-        window.location.href = 'login.html';
+        window.location.href = 'index.html';
     } else {
         // Agar ID bo'lsa, o'zgaruvchiga olamiz va panelni ishga tushiramiz
         currentInstructorId = savedId;
@@ -302,5 +302,5 @@ async function stopLessonAndCalculate(ticketId) {
 // Chiqish tugmasi uchun funksiyani ham yangilaymiz
 function logout() {
     localStorage.removeItem('instructor_id'); // Xotiradan tozalaymiz
-    window.location.href = 'login.html';
+    window.location.href = 'index.html';
 }
